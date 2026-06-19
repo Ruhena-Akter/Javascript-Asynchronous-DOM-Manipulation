@@ -20,19 +20,19 @@ A Function Execution Context is created whenever a function is called. Each func
 
 ### What Happens During the Creation Phase and Execution Phase?
 
-Creation Phase:
+### Creation Phase:
 
--Memory is allocated for variables and functions.
--Variables declared with var are initialized with undefined.
--Function declarations are stored in memory.
--The scope chain is created.
+* Memory is allocated for variables and functions.
+* Variables declared with var are initialized with undefined.
+* Function declarations are stored in memory.
+* The scope chain is created.
 
-Execution Phase:
+### Execution Phase:
 
--JavaScript executes code line by line.
--Variables receive their actual values.
--Functions are called and executed.
--Expressions and statements are evaluated.
+* JavaScript executes code line by line.
+* Variables receive their actual values.
+* Functions are called and executed.
+* Expressions and statements are evaluated.
 ## 2. Event Loop
 
 ### What is the JavaScript Event Loop?
@@ -59,19 +59,22 @@ JavaScript is called single-threaded because it executes one task at a time usin
 `setTimeout()` executes a function once after a specified delay.
 
 Example:
+```javascript
 setTimeout(() => {
    console.log("Hello");
 }, 3000);
+```
 
 ### What is setInterval()?
 
 `setInterval()` repeatedly executes a function after a specified interval.
 
 Example:
+```javascript
 setInterval(() => {
   console.log("Running...");
 }, 1000);
-
+```
 ### Difference Between setTimeout() and setInterval()
 
 | setTimeout()        | setInterval()           |
@@ -80,18 +83,18 @@ setInterval(() => {
 | Stops automatically | Continues until cleared |
 
 ### Program to Print "Hello World" After 3 Seconds
-
+```javascript
 setTimeout(() => {
   console.log("Hello World");
 }, 3000);
-
+```
 ### Digital Clock Using setInterval()
-
+```javascript
 setInterval(() => {
   const now = new Date();
   console.log(now.toLocaleTimeString());
 }, 1000);
-
+```
 ## 4. Callback Functions
 
 ### What is a Callback Function?
@@ -104,7 +107,7 @@ A callback function is a function passed as an argument to another function and 
 * To make code more flexible and reusable.
 
 ### Example
-
+```javascript
 function greet(name) {
   console.log("Hello " + name);
 }
@@ -114,7 +117,7 @@ function processUser(callback) {
 }
 
 processUser(greet);
-
+```
 
 ## 5. Promise
 
@@ -138,15 +141,15 @@ A Promise is an object that represents the eventual completion or failure of an 
 -The operation failed.
 
 ### Promise That Resolves After 2 Seconds
-
+```javascript
 const myPromise = new Promise((resolve, reject) => {
   setTimeout(() => {
     resolve("Promise Resolved");
   }, 2000);
 });
-
+```
 ### Handling Success and Error
-
+```javascript
 myPromise
   .then((result) => {
     console.log(result);
@@ -154,7 +157,7 @@ myPromise
   .catch((error) => {
     console.log(error);
   });
-
+```
 ## 6. Async/Await
 
 ### What is async?
@@ -174,7 +177,7 @@ The `await` keyword pauses execution until a Promise is resolved.
 ### Converting a Promise-Based Example to Async/Await
 
 **Promise Version**
-
+```javascript
 function getData() {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -186,9 +189,9 @@ function getData() {
 getData().then((data) => {
   console.log(data);
 });
-
+```
 **Async/Await Version**
-
+```javascript
 function getData() {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -203,3 +206,35 @@ async function fetchData() {
 }
 
 fetchData();
+```
+
+# Part B 
+# DOM Manipulation Assignment
+
+1. Element Selection
+   - getElementById()
+   - querySelector()
+   - querySelectorAll()
+
+2. Content Manipulation
+   - Change Text Content
+   - Change HTML Content
+   - Change CSS Style
+
+3. Dynamic Element Creation
+   - createElement()
+   - appendChild()
+
+4. Remove Elements
+   - remove()
+
+5. Event Handling
+   - Click Event
+   - Input Event
+   - Submit Event
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
